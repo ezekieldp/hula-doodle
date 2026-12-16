@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hula Doodle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Hula Doodle</h1>
+      <!-- Mode Switcher -->
+      <div class="mode-switch">
+        <button id="free-draw-btn" type="button" class="mode-btn active">Free draw</button>
+        <button id="challenge-btn" type="button" class="mode-btn">Challenge</button>
+      </div>
+    </header>
+
+    <!-- Challenge HUD (Hidden in Free Draw mode) -->
+    <section id="challenge-hud" class="challenge-hud hidden">
+      <div class="challenge-info">
+        <span id="round-label">Round 1 / 5</span>
+        <span id="score-label">Score: 0</span>
+      </div>
+      <div class="prompt-box">
+        Draw: <strong id="target-word">---</strong>
+      </div>
+      <div class="timer-track" aria-label="Time remaining">
+        <div id="timer-fill" class="timer-fill"></div>
+      </div>
+    </section>
+
+    <!-- Guess display placed directly above the pad so fingers don't cover it on phones -->
+    <p id="headline">Draw anything</p>
+
+    <!-- Main 800x800 drawing canvas -->
+    <div id="pad-wrapper" class="canvas-wrapper">
+      <canvas id="pad" width="800" height="800"></canvas>
+    </div>
+
+    <!-- Action buttons -->
+    <div id="controls" class="controls">
+      <button id="undo" type="button">Undo</button>
+      <button id="clear" type="button">Clear</button>
+      <button id="skip" type="button" class="hidden">Skip word</button>
+    </div>
+
+    <!-- End-of-Challenge Summary (Hidden until Round 5 finishes) -->
+    <section id="summary-panel" class="summary-panel hidden">
+      <h2>Challenge Complete!</h2>
+      <p id="final-score" class="final-score">You scored 0 / 5</p>
+      <div id="gallery" class="gallery"></div>
+      <button id="play-again-btn" type="button">Play Challenge Again</button>
+    </section>
+
+    <!-- Results and 28x28 neural network input preview -->
+    <section id="results-panel" class="results">
+      <div class="guesses-box">
+        <h2>Top 3 Guesses</h2>
+        <ol id="bars"></ol>
+      </div>
+
+      <div class="preview-box">
+        <h2>AI View (28×28)</h2>
+        <canvas id="tiny" width="28" height="28"></canvas>
+      </div>
+    </section>
+
+    <footer class="attribution">
+      Trained on The Quick, Draw! Dataset by Google, CC BY 4.0. Built with AI assistance.
+    </footer>
+  </main>
+
+  <!-- Load TensorFlow.js first, then our custom app logic -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
